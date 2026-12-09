@@ -37,8 +37,8 @@ function HeroIllustration() {
           <circle cx="22" cy="36" r="6" fill="var(--foreground)" /><circle cx="74" cy="36" r="6" fill="var(--foreground)" />
         </g>
       </svg>
-      <div className="absolute left-0 top-4 rounded-xl border border-border bg-card px-3 py-2 text-xs shadow-soft"><span className="text-muted-foreground">Car 10 km</span><div className="font-semibold">= 1.00 kg CO₂e</div></div>
-      <div className="absolute bottom-16 right-0 rounded-xl bg-primary px-4 py-3 text-primary-foreground shadow-lift"><div className="text-[11px] uppercase tracking-wider opacity-80">Weekly footprint</div><div className="font-display text-xl font-semibold">36.90 kg CO₂e</div></div>
+      <div className="breathe absolute left-0 top-4 rounded-xl border border-border bg-card px-3 py-2 text-xs shadow-soft"><span className="text-muted-foreground">Car 10 km</span><div className="font-semibold">= 1.00 kg CO₂e</div></div>
+      <div className="breathe-primary absolute bottom-16 right-0 rounded-xl bg-primary px-4 py-3 text-primary-foreground shadow-lift"><div className="text-[11px] uppercase tracking-wider opacity-80">Weekly footprint</div><div className="font-display text-xl font-semibold">36.90 kg CO₂e</div></div>
     </div>
   );
 }
@@ -80,7 +80,7 @@ function Home() {
         <h2 className="mt-1 font-display text-3xl font-semibold">Three steps to a lower-carbon week</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {STEPS.map(({ icon: I, title, text }, i) => (
-            <div key={title} className="rounded-2xl border border-border bg-card p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift">
+            <div key={title} className="breathe rounded-2xl border border-border bg-card p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift" style={{ animationDelay: `${i * 1.4}s` }}>
               <div className="flex items-center justify-between"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-primary"><I className="h-5 w-5" /></span><span className="font-display text-3xl font-semibold text-muted-foreground/40">0{i + 1}</span></div>
               <h3 className="mt-4 font-display text-lg font-semibold">{title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{text}</p>
@@ -90,7 +90,7 @@ function Home() {
       </section>
 
       <section className="py-12">
-        <div className="rounded-3xl bg-primary p-8 text-primary-foreground md:p-12">
+        <div className="breathe-primary rounded-3xl bg-primary p-8 text-primary-foreground md:p-12">
           <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
             <div>
               <Leaf className="h-8 w-8 opacity-80" />
@@ -99,8 +99,8 @@ function Home() {
               <Link to="/methodology" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary-foreground px-5 py-2.5 text-sm font-semibold text-primary transition hover:opacity-90"><BookOpen className="h-4 w-4" />Read the methodology</Link>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              {TIPS.map(({ icon: I, title, text }) => (
-                <div key={title} className="rounded-2xl bg-primary-foreground/10 p-5">
+              {TIPS.map(({ icon: I, title, text }, i) => (
+                <div key={title} className="breathe-soft rounded-2xl bg-primary-foreground/10 p-5" style={{ animationDelay: `${i * 1.1}s` }}>
                   <I className="h-5 w-5" /><h3 className="mt-2 font-semibold">{title}</h3><p className="mt-1 text-sm opacity-85">{text}</p>
                 </div>
               ))}

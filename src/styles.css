@@ -116,6 +116,11 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+  --breathe-from: var(--card);
+  --breathe-to: oklch(0.945 0.028 152);
+  --breathe-border-from: var(--border);
+  --breathe-border-to: oklch(0.78 0.07 155);
+  --breathe-primary-to: oklch(0.52 0.1 155);
 }
 
 .dark {
@@ -155,6 +160,11 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+  --breathe-from: var(--card);
+  --breathe-to: oklch(0.3 0.05 155);
+  --breathe-border-from: var(--border);
+  --breathe-border-to: oklch(0.62 0.12 155 / 50%);
+  --breathe-primary-to: oklch(0.72 0.14 155);
 }
 
 @layer base {
@@ -165,5 +175,62 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+}
+
+/*
+ * Breathing boxes: the fill drifts between a lighter and a darker shade, then
+ * back. Colours come from the --breathe-* tokens above, so each theme gets its
+ * own light/dark pair.
+ */
+@keyframes breathe {
+  0%,
+  100% {
+    background-color: var(--breathe-from);
+    border-color: var(--breathe-border-from);
+  }
+  50% {
+    background-color: var(--breathe-to);
+    border-color: var(--breathe-border-to);
+  }
+}
+
+@keyframes breathe-soft {
+  0%,
+  100% {
+    background-color: color-mix(in oklab, var(--primary-foreground) 8%, transparent);
+  }
+  50% {
+    background-color: color-mix(in oklab, var(--primary-foreground) 24%, transparent);
+  }
+}
+
+@keyframes breathe-primary {
+  0%,
+  100% {
+    background-color: var(--primary);
+  }
+  50% {
+    background-color: var(--breathe-primary-to);
+  }
+}
+
+@utility breathe {
+  animation: breathe 7s ease-in-out infinite;
+}
+
+@utility breathe-soft {
+  animation: breathe-soft 6s ease-in-out infinite;
+}
+
+@utility breathe-primary {
+  animation: breathe-primary 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breathe,
+  .breathe-soft,
+  .breathe-primary {
+    animation: none;
   }
 }
