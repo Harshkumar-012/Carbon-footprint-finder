@@ -12,7 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { Sidebar } from "@/components/carbon/Sidebar";
+import { Navbar } from "@/components/carbon/Navbar";
+import { Footer } from "@/components/carbon/Footer";
 import { NotificationToast } from "@/components/carbon/NotificationToast";
 
 function NotFoundComponent() {
@@ -83,10 +84,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CarbonLens — Campus Carbon Footprint Calculator" },
+      { title: "Carbon Footprint Calculator – Campus Sustainability Analytics" },
       { name: "description", content: "Calculate, compare and understand your weekly carbon footprint." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "CarbonLens — Campus Carbon Footprint Calculator" },
+      { property: "og:title", content: "Carbon Footprint Calculator – Campus Sustainability Analytics" },
       { property: "og:description", content: "Calculate, compare and understand your weekly carbon footprint." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -109,9 +110,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("cfc-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}` }} />
       </head>
       <body>
         {children}
@@ -127,11 +129,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div className="min-h-screen lg:flex">
-        <Sidebar />
-        <main className="min-w-0 flex-1 px-4 py-8 sm:px-8 lg:px-10 animate-in fade-in duration-300">
-          <div className="mx-auto max-w-7xl"><Outlet /></div>
-        </main>
+      <div className="flex min-h-screen flex-col">
+        <Navbar />
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 animate-in fade-in duration-300"><Outlet /></main>
+        <Footer />
       </div>
       <NotificationToast />
     </QueryClientProvider>

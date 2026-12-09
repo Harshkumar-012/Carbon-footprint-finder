@@ -1,7 +1,7 @@
-import { breakdown, fmt, total, type Activities } from "@/lib/emissions";
+import { breakdown, fmt, total, type Activities, type FactorValues } from "@/lib/emissions";
 import { CHART_COLORS } from "./EmissionChart";
-export function CategoryBreakdown({ activities }: { activities: Activities }) {
-  const rows = breakdown(activities); const t = total(activities);
+export function CategoryBreakdown({ activities, factors }: { activities: Activities; factors: FactorValues }) {
+  const rows = breakdown(activities, factors); const t = total(activities, factors);
   return (
     <div className="space-y-4">
       {rows.map((r, i) => {

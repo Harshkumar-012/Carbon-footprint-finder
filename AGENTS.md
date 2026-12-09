@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Calculation logic lives in `src/lib/emissions.ts` as pure functions taking factor values; components pass `factors` from the store so user-edited factors apply everywhere.
+- Saved scenarios have no login: the browser holds a random device UUID and server functions (admin client) always filter by it; the table has no browser access.

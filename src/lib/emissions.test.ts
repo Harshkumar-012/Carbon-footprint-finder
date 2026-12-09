@@ -18,3 +18,18 @@ describe("emissions", () => {
     expect(compare(10, 8)).toEqual({ diff: -2, pct: -20, reduces: true });
   });
 });
+
+import { recommend } from "./recommendations";
+import { categories } from "./emissions";
+describe("extras", () => {
+  it("uses updated factors", () => {
+    expect(total({ ...EMPTY, car: 10 }, { electricity: 0.7, car: 0.2, publicTransport: 0.04, waste: 0.5 })).toBe(2);
+  });
+  it("combines car + public transport into Transportation", () => {
+    expect(categories({ electricity: 0, car: 10, publicTransport: 10, waste: 0 })[1]!.emission).toBe(1.4);
+  });
+  it("suggests public transport when car km > 20", () => {
+    expect(recommend({ ...EMPTY, car: 30 }).map((r) => r.id)).toContain("car-high");
+    expect(recommend({ ...EMPTY, car: 10 }).map((r) => r.id)).not.toContain("car-high");
+  });
+});

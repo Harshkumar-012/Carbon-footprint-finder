@@ -1,9 +1,9 @@
 import type { LucideIcon } from "lucide-react";
 import { validate } from "@/lib/emissions";
 
-interface Props { id: string; label: string; unit: string; help: string; icon: LucideIcon; value: string; factor: number; onChange: (v: string) => void }
+interface Props { id: string; label: string; unit: string; help: string; icon: LucideIcon; value: string; factor: number; emission: number; onChange: (v: string) => void }
 
-export function ActivityInput({ id, label, unit, help, icon: Icon, value, factor, onChange }: Props) {
+export function ActivityInput({ id, label, unit, help, icon: Icon, value, factor, emission, onChange }: Props) {
   const error = validate(value);
   return (
     <div className="space-y-1.5">
@@ -15,6 +15,7 @@ export function ActivityInput({ id, label, unit, help, icon: Icon, value, factor
         <span className="border-l border-border bg-muted px-3 py-2.5 text-xs font-medium text-muted-foreground">{unit}/week</span>
       </div>
       {error ? <p className="text-xs text-destructive">{error}</p> : <p className="text-xs text-muted-foreground">{help} · factor {factor} kg CO₂e/{unit}</p>}
+      <p className="text-sm">Emission: <span className="font-semibold tabular-nums text-primary">{emission.toFixed(2)} kg CO₂e</span></p>
     </div>
   );
 }

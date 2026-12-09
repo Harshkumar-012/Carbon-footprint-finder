@@ -4,7 +4,8 @@ import { Header } from "@/components/carbon/Header";
 import { SummaryCard } from "@/components/carbon/SummaryCard";
 import { DoughnutChart, ActivityBarChart } from "@/components/carbon/EmissionChart";
 import { CategoryBreakdown } from "@/components/carbon/CategoryBreakdown";
-import { breakdown, fmt, total } from "@/lib/emissions";
+import { breakdown, categories, fmt, total } from "@/lib/emissions";
+import { Recommendations } from "@/components/carbon/Recommendations";
 import { useCarbon } from "@/lib/store";
 
 export const Route = createFileRoute("/results")({
@@ -17,11 +18,11 @@ export const Route = createFileRoute("/results")({
   component: ResultsPage,
 });
 
-const back = <Link to="/" className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium transition hover:bg-accent"><ArrowLeft className="h-4 w-4" />Back to calculator</Link>;
+const back = <Link to="/calculator" className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium transition hover:bg-accent"><ArrowLeft className="h-4 w-4" />Back to calculator</Link>;
 
 function ResultsPage() {
-  const { current, calculated } = useCarbon();
-  const rows = breakdown(current); const t = total(current);
+  const { current, calculated, factors } = useCarbon();
+  const rows = breakdown(current, factors); const t = total(current, factors);
   const count = rows.filter((r) => r.quantity > 0).length;
   if (!calculated || t === 0) return (
     <>
@@ -48,7 +49,11 @@ function ResultsPage() {
         <div className="rounded-2xl border border-border bg-card p-5 shadow-soft"><h3 className="mb-2 font-display text-lg font-semibold">Emission contributions</h3><DoughnutChart data={rows} /></div>
         <div className="rounded-2xl border border-border bg-card p-5 shadow-soft"><h3 className="mb-2 font-display text-lg font-semibold">Activity comparison</h3><ActivityBarChart data={rows.map((r) => ({ name: r.name, emission: r.emission }))} keys={[{ key: "emission", label: "Emissions", color: "var(--chart-2)" }]} /></div>
       </div>
-      <div className="mt-6 rounded-2xl border border-border bg-card p-5 shadow-soft"><h3 className="mb-4 font-display text-lg font-semibold">Category breakdown</h3><CategoryBreakdown activities={current} /></div>
+      <div className="mt-6 rounded-2xl border border-border bg-card p-5 shadow-soft"><h3 className="mb-4 font-display text-lg font-semibold">Category breakdown</h3><CategoryBreakdown activities={current} factors={factors} />
+        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+          {categories(current, factors).map((c) => <div key={c.name} className="rounded-xl bg-muted p-4"><div className="text-xs text-muted-foreground">{c.name}</div><div className="font-display text-lg font-semibold tabular-nums">{fmt(c.emission)}</div><div className="text-xs text-muted-foreground">{t ? ((c.emission / t) * 100).toFixed(1) : 0}% of total</div></div>)}
+        </div></div>
+      <div className="mt-6"><Recommendations activities={current} /></div>
     </>
   );
 }

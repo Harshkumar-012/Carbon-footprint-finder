@@ -1,9 +1,11 @@
 import { useSyncExternalStore } from "react";
-import { EMPTY, SAMPLE, type Activities } from "./emissions";
+import { DEFAULT_FACTORS, EMPTY, SAMPLE, type Activities, type FactorValues } from "./emissions";
 
-interface State { current: Activities; scenarioB: Activities; calculated: boolean }
-const KEY = "cfc-state-v1";
-const DEFAULT: State = { current: SAMPLE, scenarioB: { electricity: 35, car: 0, publicTransport: 70, waste: 2.5 }, calculated: true };
+export interface State { current: Activities; scenarioB: Activities; calculated: boolean; factors: FactorValues }
+
+const KEY = "cfc-state-v3";
+export const ECO_TARGET: Activities = { electricity: 35, car: 0, publicTransport: 70, waste: 2.5 };
+const DEFAULT: State = { current: SAMPLE, scenarioB: ECO_TARGET, calculated: true, factors: DEFAULT_FACTORS };
 
 let state: State = DEFAULT;
 let loaded = false;
@@ -25,6 +27,7 @@ export function setState(patch: Partial<State>) {
 }
 
 export function resetAll() { setState({ current: { ...EMPTY }, calculated: false }); }
+
 
 export function useCarbon(): State {
   return useSyncExternalStore(

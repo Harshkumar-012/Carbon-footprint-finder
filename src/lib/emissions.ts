@@ -28,12 +28,32 @@ export function emission(quantity: number, factor: number): number {
   return Math.round(quantity * factor * 1000) / 1000;
 }
 
-export function breakdown(a: Activities) {
-  return FACTORS.map((f) => ({ ...f, quantity: a[f.key], emission: emission(a[f.key], f.factor) }));
+export type FactorValues = Record<ActivityKey, number>;
+export const DEFAULT_FACTORS: FactorValues = { electricity: 0.7, car: 0.1, publicTransport: 0.04, waste: 0.5 };
+
+export function withValues(values: FactorValues = DEFAULT_FACTORS): Factor[] {
+  return FACTORS.map((f) => ({ ...f, factor: values[f.key] ?? f.factor }));
 }
 
-export function total(a: Activities): number {
-  return Math.round(breakdown(a).reduce((s, r) => s + r.emission, 0) * 1000) / 1000;
+export function breakdown(a: Activities, values: FactorValues = DEFAULT_FACTORS) {
+  return withValues(values).map((f) => ({ ...f, quantity: a[f.key], emission: emission(a[f.key], f.factor) }));
+}
+
+export function total(a: Activities, values: FactorValues = DEFAULT_FACTORS): number {
+  return Math.round(breakdown(a, values).reduce((s, r) => s + r.emission, 0) * 1000) / 1000;
+}
+
+export type BreakdownRow = ReturnType<typeof breakdown>[number];
+
+/** Category totals: transportation combines car + public transport. */
+export function categories(a: Activities, values: FactorValues = DEFAULT_FACTORS) {
+  const r = breakdown(a, values);
+  const get = (k: ActivityKey) => r.find((x) => x.key === k)!.emission;
+  return [
+    { name: "Electricity", emission: get("electricity") },
+    { name: "Transportation", emission: Math.round((get("car") + get("publicTransport")) * 1000) / 1000 },
+    { name: "Waste", emission: get("waste") },
+  ];
 }
 
 /** Returns an error message, or null when the raw input is a valid non-negative number. */
