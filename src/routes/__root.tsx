@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { Navbar } from "@/components/carbon/Navbar";
+import { AppShell } from "@/components/carbon/Navbar";
 import { Footer } from "@/components/carbon/Footer";
 import { NotificationToast } from "@/components/carbon/NotificationToast";
 
@@ -129,11 +129,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div className="flex min-h-screen flex-col">
-        <Navbar />
+      <AppShell>
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 animate-in fade-in duration-300"><Outlet /></main>
         <Footer />
-      </div>
+      </AppShell>
       <NotificationToast />
     </QueryClientProvider>
   );

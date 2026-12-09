@@ -5,3 +5,4 @@
 - [x] Real backend: Lovable Cloud database for saved scenarios
 - [x] Source code ZIP with setup instructions
 - [x] Light/dark theme toggle button
+- [x] Left-side slide-out dashboard menu
